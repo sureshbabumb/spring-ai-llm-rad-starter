@@ -1,81 +1,121 @@
-# SpringAI
+📌 Overview
 
-SpringAI is a small Spring Boot Java application demonstrating integration with multiple AI chat providers and a simple Retrieval-Augmented Generation (RAG) setup.
+This project is a Spring Boot–based starter application that provides a unified and extensible abstraction layer for integrating multiple Large Language Model (LLM) providers, including OpenAI, Google Gemini, and Anthropic (Claude).
+It simplifies LLM adoption in enterprise and platform applications by offering a consistent API, provider-agnostic configuration, and seamless switching between models.
 
-**Key features**
-- Switchable AI provider selection via configuration (`ai.provider`).
-- Chat endpoints for different providers (`Gemini`, `OpenAI`, `Claude`).
-- RAG-enabled chat client using a `VectorStore` document retriever and `RetrievalAugmentationAdvisor`.
+In addition to LLM connectivity, the project includes native support for Vector databases and enables Retrieval-Augmented Generation (RAG) workflows using Gemini, allowing applications to generate context-aware responses grounded in external knowledge sources such as documents, APIs, or platform metadata.
 
-**Project layout**
-- `pom.xml` — Maven build file.
-- `src/main/java/com/wavemaker/SpringAI/config` — configuration classes (`RAGProviderConfig`, `EmbeddingProviderConfig`, `IngestionConfig`).
-- `src/main/java/com/wavemaker/SpringAI/controller` — REST controllers (`OpenAIController`, `GeminiController`, `ClaudeController`, `RAGController`).
-- `src/main/java/com/wavemaker/SpringAI/service` — services (`ProcessPromptService`, `RAGService`).
-- `src/main/java/com/wavemaker/SpringAI/dto` — DTOs such as `RAGRequest`.
-- `src/main/resources/application.properties` — runtime configuration.
-- `src/main/resources/data` — project data/resources for ingestion.
+🎯 Key Goals
 
-**Requirements**
-- Java 17+ (verify `maven-compiler-plugin` source/target in `pom.xml`).
-- Maven 3.6+ (or use the included `mvnw` / `mvnw.cmd`).
+Provide a single integration point for multiple LLM providers
 
-**Configuration**
-- Edit [src/main/resources/application.properties](src/main/resources/application.properties) to set provider and other settings.
-  - `ai.provider` — set to `gemini` to use Gemini models, otherwise the app will use the OpenAI model bean.
+Reduce vendor lock-in by allowing easy provider switching
 
-**Build & Run**
-- Build:
+Enable RAG-based use cases with minimal configuration
 
-```bash
-mvnw clean package
-# or
-mvn clean package
-```
+Serve as a starter / reference implementation for Spring AI–based applications
 
-- Run:
+Support low-code / RAD platforms and backend services alike
 
-```bash
-java -jar target/SpringAI-0.0.1-SNAPSHOT.jar
-# or during development
-mvnw spring-boot:run
-```
+🚀 Core Features
+🔹 Unified LLM Integration
 
-The application runs on port `8080` by default (Spring Boot default). Adjust `server.port` in `application.properties` if needed.
+Abstracts provider-specific APIs behind a common interface
 
-**Endpoints (examples)**
-- `POST /openai/chat` — OpenAI chat endpoint (controller: `OpenAIController`).
-- `POST /gemini/chat` — Gemini chat endpoint (controller: `GeminiController`).
-- `POST /claude/chat` — Claude chat endpoint (controller: `ClaudeController`).
-- `POST /rag/chat` — RAG-enabled chat endpoint (controller: `RAGController`).
+Supports:
 
-Example curl (adjust path and payload to match controller signatures):
+OpenAI (GPT models)
 
-```bash
-curl -X POST http://localhost:8080/rag/chat \
-  -H "Content-Type: application/json" \
-  -d '{"prompt":"Explain dependency injection", "topK":5}'
-```
+Google Gemini
 
-**RAG details**
-- `RAGProviderConfig` wires a `ChatClient` with a `RetrievalAugmentationAdvisor` using a `VectorStoreDocumentRetriever` built from the application's `VectorStore` bean. Ensure your vector store is configured and populated via the ingestion/config flow in `IngestionConfig` / `EmbeddingProviderConfig`.
+Anthropic (Claude)
 
+Centralized configuration using Spring Boot properties
 
-**Data ingestion**
-- Put source documents under `src/main/resources/data` (or the data path configured) and run ingestion logic (see `IngestionConfig`) to populate the `VectorStore` used by RAG.
+Extensible design to add new LLM providers easily
 
-**Extending**
-- Add or tune `ChatModel` beans to support additional model parameters or providers.
-- Implement additional document retrievers or vector stores by providing beans implementing the `VectorStore` interface.
+🔹 Vector Database Support
 
-**Contributing**
-- Fork, create a feature branch, and open a PR with changes.
+Built-in support for storing and querying embeddings
 
-**License**
-- Project does not include a license file; add one if you plan to publish.
+Designed to work with popular Vector databases (pluggable architecture)
 
+Enables semantic search and contextual retrieval
 
-If you'd like, I can also:
-- Add example request/response payloads for each controller.
-- Add a small sample `.env` or `application.properties` with common settings.
+🔹 Retrieval-Augmented Generation (RAG)
 
+Combines LLMs with external knowledge sources
+
+Workflow includes:
+
+Document ingestion
+
+Embedding generation
+
+Vector storage
+
+Context retrieval
+
+Response generation using Gemini
+
+Ensures responses are grounded, accurate, and context-aware
+
+🔹 Spring Boot & Spring AI Friendly
+
+Built on Spring Boot with production-ready defaults
+
+Designed to integrate seamlessly with Spring AI
+
+Works as:
+
+A standalone service
+
+A reusable starter library
+
+A backend connector for platforms like low-code / RAD tools
+
+🧩 Use Cases
+
+AI-powered chatbots and assistants
+
+Document summarization and Q&A
+
+Knowledge-base search and exploration
+
+Platform-level AI connectors (e.g., low-code / RAD platforms)
+
+Enterprise applications requiring secure, configurable LLM access
+
+🔧 Extensibility
+
+Add new LLM providers by implementing a common interface
+
+Swap Vector databases without changing business logic
+
+Customize prompt templates and retrieval strategies
+
+Plug into existing Spring Security, Observability, and Monitoring setups
+
+🏗️ Target Audience
+
+Java & Spring Boot developers
+
+Teams adopting Spring AI
+
+Platform engineers building reusable AI connectors
+
+Enterprises experimenting with RAG architectures
+
+Low-code / RAD platform integrators
+
+🧭 Roadmap
+
+Support for additional Vector databases
+
+Multi-LLM RAG strategies
+
+Streaming responses
+
+Tool/function calling
+
+Observability and cost tracking
